@@ -1,0 +1,43 @@
+{
+  "name": "moodle-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MCP server for a Moodle site: courses, files, deadlines, forums and grades, through the Moodle web services API.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/asamagaio/moodle-mcp.git"
+  },
+  "bin": {
+    "moodle-mcp": "dist/index.js"
+  },
+  "main": "dist/index.js",
+  "files": ["dist", "manifest.json", "README.md"],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepare": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "login": "node dist/login.js",
+    "login:web": "node dist/login.js --web",
+    "logout": "node dist/login.js --logout",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "pack": "npm run build && sh scripts/pack.sh",
+    "inspector": "npx @modelcontextprotocol/inspector node dist/index.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.1"
+  }
+}

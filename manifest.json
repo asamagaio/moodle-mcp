@@ -1,0 +1,58 @@
+{
+  "manifest_version": "0.2",
+  "name": "moodle-mcp",
+  "display_name": "Moodle",
+  "version": "0.1.0",
+  "description": "Read your Moodle courses, materials, deadlines, announcements and grades from Claude.",
+  "long_description": "A read-only connection to a Moodle site through its web services API. Each person signs in with their own Moodle account on a page served by this extension on their own computer; only the resulting access token is stored, on that computer. The extension never submits assignments or posts to forums.",
+  "author": {
+    "name": "asamagaio",
+    "url": "https://github.com/asamagaio"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asamagaio/moodle-mcp"
+  },
+  "keywords": ["moodle", "courses", "study", "education"],
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": {
+        "MOODLE_URL": "${user_config.moodle_url}"
+      }
+    }
+  },
+  "user_config": {
+    "moodle_url": {
+      "type": "string",
+      "title": "Moodle address",
+      "description": "The address of your Moodle site.",
+      "default": "https://elearning.thelisbonmba.com",
+      "required": false
+    }
+  },
+  "tools": [
+    { "name": "moodle_login", "description": "Open a local sign-in page for the user's own Moodle account" },
+    { "name": "moodle_whoami", "description": "Show the Moodle site and signed-in user" },
+    { "name": "moodle_list_courses", "description": "List the user's courses" },
+    { "name": "moodle_course_contents", "description": "List a course's sections, activities and files" },
+    { "name": "moodle_download_file", "description": "Save a course file to disk" },
+    { "name": "moodle_deadlines", "description": "List upcoming deadlines" },
+    { "name": "moodle_assignments", "description": "List assignments with instructions and dates" },
+    { "name": "moodle_forums", "description": "List the forums of a course" },
+    { "name": "moodle_forum_discussions", "description": "List recent discussions of a forum" },
+    { "name": "moodle_discussion_posts", "description": "Read the posts of a discussion" },
+    { "name": "moodle_grades", "description": "Show course grades" },
+    { "name": "moodle_call", "description": "Call another read-only Moodle function" }
+  ],
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20.0.0"
+    }
+  }
+}
